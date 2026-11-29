@@ -3,7 +3,6 @@ package View;
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -11,7 +10,6 @@ import javax.swing.JLabel;
 
 import Controller.C_MapadeCalor;
 import Controller.C_Relatorio;
-import Model.E_Registro;
 import Model.E_Usuario;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
@@ -50,15 +48,8 @@ public class F_Relatorio extends JFrame{
 		
 		C_Relatorio cRelatorio = new C_Relatorio(usuario);
 		
-		List<E_Registro> listaRegTabela = cRelatorio.getListaReg();
-		
-		for(E_Registro r : listaRegTabela) {
-			model.addRow(new Object[] {
-					r.ConsultarLocal(),
-					r.ConsultarMudas(),
-					r.ConsultarTemperatura(),
-					r.ConsultarOrcamento()
-			});
+		for(Object[] linhas : cRelatorio.getLinhasRelatorio()) {
+			model.addRow(linhas);
 		}
 		
 		JTable tabelaRelatorio = new JTable(model);

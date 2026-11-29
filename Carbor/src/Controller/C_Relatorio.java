@@ -1,5 +1,6 @@
 package Controller;
 
+import java.util.ArrayList;
 import java.util.List;
 import Model.E_ListaRegistros;
 import Model.E_Registro;
@@ -12,12 +13,19 @@ public class C_Relatorio {
 	public C_Relatorio(E_Usuario usuario) {
 		E_ListaRegistros listaReg = new E_ListaRegistros(usuario);
 		listaRegTabela = listaReg.getListRegistros(); 
-		
-		
 	}
-	
-	public List<E_Registro> getListaReg() {
-		return listaRegTabela;
+	public List<Object[]> getLinhasRelatorio(){
+		List<Object[]> linhas = new ArrayList();
+		for(E_Registro r : listaRegTabela) {
+			linhas.add(new Object[] {
+					r.ConsultarLocal(),
+					r.ConsultarMudas(),
+					r.ConsultarTemperatura(),
+					r.ConsultarOrcamento()
+			});
+		}
+		
+		return linhas;
 	}
 
 }

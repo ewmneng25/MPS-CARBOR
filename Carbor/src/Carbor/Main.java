@@ -11,7 +11,6 @@ public class Main {
 		tp.setMapadeCalor(cMapaCalor);
 		tp.setLocationRelativeTo(null);
 		tp.setVisible(true);	
-
 	}
 
 }
