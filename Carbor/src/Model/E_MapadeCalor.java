@@ -1,8 +1,5 @@
 package Model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class E_MapadeCalor {
 	
 	private String bairro;

@@ -1,11 +1,7 @@
 package Carbor;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import Controller.C_MapadeCalor;
 import View.F_Login;
-import View.F_TelaPrincipal;
 
 public class Main {
 

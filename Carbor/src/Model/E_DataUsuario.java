@@ -6,9 +6,6 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -96,7 +93,6 @@ public class E_DataUsuario {
 							partes[1] = novaSenha;
 							linha = String.join(";", partes);
 							alterada = true;
-							System.out.println(partes[1]);
 						}
 					}
 					linhas.add(linha);

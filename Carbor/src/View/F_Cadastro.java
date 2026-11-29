@@ -10,12 +10,11 @@ import java.awt.event.MouseEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextArea;
 
 import Controller.C_Login;
-import Model.E_DataUsuario;
-import Model.E_Usuario;
 
 public class F_Cadastro extends JFrame {
 	private JPasswordField textSenha;
@@ -102,6 +101,7 @@ public class F_Cadastro extends JFrame {
 				email = textEmail.getText();
 				senha = textSenha.getText();
 				CriarLogin(email, senha);
+				JOptionPane.showMessageDialog(null, "Cadastro realizado!");
 				dispose();
 				F_Login tLogin = new F_Login();
 				tLogin.setLocationRelativeTo(null);
@@ -132,7 +132,7 @@ public class F_Cadastro extends JFrame {
 	}
 	
 	public void CriarLogin(String email, String senha) {
-		C_Login controlCad = new C_Login();
+		C_Login controlCad = new C_Login(email, senha);
 		controlCad.CriarLogin(email, senha);
 	}
 }

@@ -23,7 +23,7 @@ public class E_ListaRegistros {
 				boolean p_linha = true;
 				while((linha = br.readLine()) != null) {
 					
-					if(p_linha) {//iguinorar cabeçalho
+					if(p_linha) {//ignorar cabeçalho
 						p_linha = false;
 						continue;
 					}

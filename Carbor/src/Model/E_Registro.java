@@ -17,7 +17,7 @@ public class E_Registro {
 	public void FazerRegistro(int qMudas, String local, double temperatura) {
 		this.qMudas = qMudas;
 		this.local = local;
-		orcamento = 450*qMudas;
+		this.orcamento = calculaOrcamento(qMudas);
 		this.temperatura = temperatura;
 	}
 
@@ -97,6 +97,9 @@ public class E_Registro {
 		    System.out.println(temperatura);
 		    return temperatura;
 	    }
-	    
+	}
+	
+	public float calculaOrcamento(int qtdMudas) {
+		return qtdMudas*450;
 	}
 }

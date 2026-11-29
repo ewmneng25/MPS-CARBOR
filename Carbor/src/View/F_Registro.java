@@ -17,8 +17,6 @@ import javax.swing.JTextField;
 
 import Controller.C_MapadeCalor;
 import Controller.C_Registro;
-import Model.E_APITemperatura;
-import Model.E_Registro;
 import Model.E_Usuario;
 
 import java.util.List;
@@ -28,6 +26,7 @@ import java.text.NumberFormat;
 public class F_Registro extends JFrame{
 	private int qtdMudas = 0;
 	private String orcamentoInicial = "R$ 0,00";
+	C_Registro cReg = new C_Registro();
 	public F_Registro(E_Usuario usuario, C_MapadeCalor mapaDeCalor) {
 		getContentPane().setBackground(new Color(255, 255, 255));		
 		setResizable(false);
@@ -92,7 +91,7 @@ public class F_Registro extends JFrame{
 				Double temperatura = getReduzirTemperatura(local, qtdMudas);
 				String tempFormat = String.format("%.1f", temperatura);
 				labelTemp.setText(tempFormat+ "ºC");
-				String orcamento = format.format(qtdMudas*450);
+				String orcamento = format.format(cReg.getOrcamento(qtdMudas));
 				labelCusto.setText(orcamento);
 				
 			}
@@ -130,7 +129,7 @@ public class F_Registro extends JFrame{
 				Double temperatura = getReduzirTemperatura(local, qtdMudas);
 				String tempFormat = String.format("%.1f", temperatura);
 				labelTemp.setText(tempFormat+ "ºC");
-				String orcamento = format.format(qtdMudas*450);
+				String orcamento = format.format(cReg.getOrcamento(qtdMudas));
 				labelCusto.setText(orcamento);
 				txtQtdMudas.setText(String.valueOf(qtdMudas));
 			}
@@ -151,7 +150,7 @@ public class F_Registro extends JFrame{
 				Double temperatura = getReduzirTemperatura(local, qtdMudas);
 				String tempFormat = String.format("%.1f", temperatura);
 				labelTemp.setText(tempFormat+ "ºC");
-				String orcamento = format.format(qtdMudas*450);
+				String orcamento = format.format(cReg.getOrcamento(qtdMudas));
 				labelCusto.setText(orcamento);
 				txtQtdMudas.setText(String.valueOf(qtdMudas));
 			}

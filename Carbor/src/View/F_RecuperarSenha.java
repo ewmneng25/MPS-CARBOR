@@ -11,6 +11,7 @@ import java.io.IOException;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextArea;
 
@@ -138,11 +139,13 @@ public class F_RecuperarSenha extends JFrame{
 	}
 	
 	public boolean alterarSenha(String email, String senha) throws IOException {
-		C_Login esqSenha = new C_Login();
+		C_Login esqSenha = new C_Login(email, senha);
 		boolean alterado = esqSenha.alterarLogin(email, senha);
 		if(alterado) {
+			JOptionPane.showMessageDialog(null, "Senha alterada com sucesso!");
 			return true;
 		}else {
+			JOptionPane.showMessageDialog(null, "Erro ao alterar a senha");
 			return false;
 		}
 	}

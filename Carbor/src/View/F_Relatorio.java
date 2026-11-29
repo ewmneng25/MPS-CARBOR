@@ -10,7 +10,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 
 import Controller.C_MapadeCalor;
-import Model.E_ListaRegistros;
+import Controller.C_Relatorio;
 import Model.E_Registro;
 import Model.E_Usuario;
 import javax.swing.JTable;
@@ -48,16 +48,9 @@ public class F_Relatorio extends JFrame{
 		
 		DefaultTableModel model = new DefaultTableModel(colunas, 0);
 		
-		JTable tabelaRelatorio = new JTable(model);
-		tabelaRelatorio.setFont(new Font("Segoe UI", Font.PLAIN, 15));
-		getContentPane().add(tabelaRelatorio);
+		C_Relatorio cRelatorio = new C_Relatorio(usuario);
 		
-		JScrollPane scrollPane = new JScrollPane(tabelaRelatorio);
-		scrollPane.setBounds(37, 110, 985, 588);
-		getContentPane().add(scrollPane);
-		
-		E_ListaRegistros listaReg = new E_ListaRegistros(usuario);
-		List<E_Registro> listaRegTabela = listaReg.getListRegistros(); 
+		List<E_Registro> listaRegTabela = cRelatorio.getListaReg();
 		
 		for(E_Registro r : listaRegTabela) {
 			model.addRow(new Object[] {
@@ -67,5 +60,15 @@ public class F_Relatorio extends JFrame{
 					r.ConsultarOrcamento()
 			});
 		}
+		
+		JTable tabelaRelatorio = new JTable(model);
+		tabelaRelatorio.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+		getContentPane().add(tabelaRelatorio);
+		
+		JScrollPane scrollPane = new JScrollPane(tabelaRelatorio);
+		scrollPane.setBounds(37, 110, 985, 588);
+		getContentPane().add(scrollPane);
+		
+		
 	}
 }
