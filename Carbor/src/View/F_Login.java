@@ -147,7 +147,7 @@ public class F_Login extends JFrame{
 		boolean logado;
 		C_Login controlLog = new C_Login(email, senha);
 		E_Usuario user = controlLog.getUsuario();
-		logado = controlLog.FazerLogin(controlLog);
+		logado = controlLog.FazerLogin();
 		if(logado) {
 			JOptionPane.showMessageDialog(null, "Login realizado!");
 			F_TelaPrincipal tp = new F_TelaPrincipal(user, mapaDeCalor);
