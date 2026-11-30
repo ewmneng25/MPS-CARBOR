@@ -132,7 +132,7 @@ public class F_Cadastro extends JFrame {
 	}
 	
 	public void CriarLogin(String email, String senha) {
-		C_Login controlCad = new C_Login(email, senha);
+		C_Login controlCad = new C_Login();
 		controlCad.CriarLogin(email, senha);
 	}
 }

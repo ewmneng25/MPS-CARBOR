@@ -37,7 +37,6 @@ public class E_Registro {
 		return temperatura;
 	}
 
-
 	public void setqMudas(int qMudas) {
 		this.qMudas = qMudas;
 	}

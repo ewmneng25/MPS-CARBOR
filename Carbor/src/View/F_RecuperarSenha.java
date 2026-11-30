@@ -139,7 +139,7 @@ public class F_RecuperarSenha extends JFrame{
 	}
 	
 	public boolean alterarSenha(String email, String senha) throws IOException {
-		C_Login esqSenha = new C_Login(email, senha);
+		C_Login esqSenha = new C_Login();
 		boolean alterado = esqSenha.alterarLogin(email, senha);
 		if(alterado) {
 			JOptionPane.showMessageDialog(null, "Senha alterada com sucesso!");

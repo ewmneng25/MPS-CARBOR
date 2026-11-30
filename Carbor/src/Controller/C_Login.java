@@ -9,15 +9,9 @@ public class C_Login {
 	
 	private E_Usuario user = new E_Usuario();
 	
-	public C_Login(String email, String senha) {
-		user.setEmail(email);
-		user.setSenha(senha);
-	}
 	public E_DataUsuario dataUsuario = new E_DataUsuario();
 	
-	public boolean FazerLogin() {
-		String email = user.getEmail();
-		String senha = user.getSenha();
+	public boolean FazerLogin(String email, String senha) {
 		boolean logado = dataUsuario.ConsultarDadosUsuario(email, senha);
 		if(logado) {
 			user.setEmail(email);
