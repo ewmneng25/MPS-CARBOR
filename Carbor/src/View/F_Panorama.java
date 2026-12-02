@@ -31,19 +31,20 @@ public class F_Panorama extends JFrame{
 		statusLbl.setOpaque(true);;
 		statusLbl.setBounds(725, 183, 263, 78);
 		
-		if(tempMedia <= 27) {
+		String classific = mapaDeCalor.classificarTemp(tempMedia);
+		if(classific.equals("Saudável")) {
 			statusLbl.setBackground(Color.BLUE);
 			statusLbl.setText("Saudável");
 		}
-		if(tempMedia > 27 && tempMedia <=30) {
+		if(classific.equals("Moderado")) {
 			statusLbl.setBackground(Color.GREEN);
 			statusLbl.setText("Moderado");
 		}
-		if(tempMedia > 30 && tempMedia <= 35) {
+		if(classific.equals("Atenção")) {
 			statusLbl.setBackground(Color.ORANGE);
 			statusLbl.setText("Atenção");
 		}
-		if(tempMedia > 35) {
+		if(classific.equals("Alerta")) {
 			statusLbl.setBackground(Color.RED);
 			statusLbl.setText("Alerta");
 		}

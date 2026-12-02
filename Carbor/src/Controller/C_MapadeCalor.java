@@ -14,8 +14,8 @@ public class C_MapadeCalor {
 	private List<String> bairrosList = new ArrayList<String>();
 	public List<E_MapadeCalor> coordBairros = new ArrayList<E_MapadeCalor>();
 	public E_APITemperatura apiTemp = new E_APITemperatura();
-	private Double tempMedia = 0.0;
-	private Double somaTemp = 0.0;
+	private double tempMedia = 0.0;
+	private double somaTemp = 0.0;
 	
  	public C_MapadeCalor() {
  		List<String> bairrosDeManaus = Arrays.asList(
@@ -55,7 +55,6 @@ public class C_MapadeCalor {
  	    	        tempDouble = 0.0;
  	    		}
  	    	
- 	    		    		
  	    		bairrosList.add(bairro);
  	    		
  	    		try {
@@ -102,6 +101,21 @@ public class C_MapadeCalor {
  	public List<String> getBairrosList(){
  		return bairrosList;
  	}
- 
+
+	public String classificarTemp(double temp) {
+		if(temp == 0.0) {
+			return "Indisponível";
+		}
+		if(temp <= 27) {
+			return "Saudável";
+		}
+		if(temp > 27 && temp <= 30) {
+			return "Moderado";
+		}
+		if(temp > 30 && temp <= 35) {
+			return "Atenção";
+		}
+		return "Alerta";
+	}
 	
 }

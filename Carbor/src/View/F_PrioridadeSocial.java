@@ -36,19 +36,21 @@ public class F_PrioridadeSocial extends JFrame{
 		statusLbl.setForeground(Color.WHITE);
 		statusLbl.setFont(new Font("Segoe UI", Font.BOLD, 27));
 		statusLbl.setBounds(725, 183, 263, 78);
-		if(temp <= 27) {
+		
+		String classific = mapaDeCalor.classificarTemp(temp);
+		if(classific.equals("Saudável")) {
 			statusLbl.setBackground(Color.BLUE);
 			statusLbl.setText("Saudável");
 		}
-		if(temp > 27 && temp <=30) {
+		if(classific.equals("Moderado")) {
 			statusLbl.setBackground(Color.GREEN);
 			statusLbl.setText("Moderado");
 		}
-		if(temp > 30 && temp <= 35) {
+		if(classific.equals("Atenção")) {
 			statusLbl.setBackground(Color.ORANGE);
 			statusLbl.setText("Atenção");
 		}
-		if(temp > 35) {
+		if(classific.equals("Alerta")) {
 			statusLbl.setBackground(Color.RED);
 			statusLbl.setText("Alerta");
 		}

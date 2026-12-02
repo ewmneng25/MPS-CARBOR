@@ -51,13 +51,14 @@ public class F_MapaCalor extends JFrame{
 		
 		List<Double> temp = mapaDeCalor.getTempList();
 		List<String> bairros = mapaDeCalor.getBairrosList();
-
+		
 		for(int k = 0; k < temp.size(); k++) {
 			JPanel panel_interno = new JPanel();
 			String bairro = bairros.get(k);
 			double tempDouble = temp.get(k);
 			panel_interno.setToolTipText(bairro);
-			if(tempDouble == 0.0) {
+			String classific = mapaDeCalor.classificarTemp(tempDouble);
+			if(classific.equals("Indisponível")) {
 				String tempLbl = String.valueOf(tempDouble);
 				JLabel lblTemp = new JLabel(tempLbl+ "ºC");
 				lblTemp.setFont(new Font("Segoe UI", Font.BOLD, 17));
@@ -65,7 +66,7 @@ public class F_MapaCalor extends JFrame{
 				panel_interno.add(lblTemp);
 				panel_interno.setBackground(Color.GRAY);
 			}
-			if(tempDouble <= 27 && tempDouble != 0.0) {
+			if(classific.equals("Saudável")) {
 				String tempLbl = String.valueOf(tempDouble);
 				JLabel lblTemp = new JLabel(tempLbl+ "ºC");
 				lblTemp.setFont(new Font("Segoe UI", Font.BOLD, 17));
@@ -73,7 +74,7 @@ public class F_MapaCalor extends JFrame{
 				panel_interno.add(lblTemp);
 				panel_interno.setBackground(Color.BLUE);
 			}
-			if(tempDouble > 27 && tempDouble <= 30) {
+			if(classific.equals("Moderado")) {
 				String tempLbl = String.valueOf(tempDouble);
 				JLabel lblTemp = new JLabel(tempLbl+ "ºC");
 				lblTemp.setFont(new Font("Segoe UI", Font.BOLD, 17));
@@ -81,7 +82,7 @@ public class F_MapaCalor extends JFrame{
 				panel_interno.add(lblTemp);
 				panel_interno.setBackground(Color.GREEN);
 			}
-			if(tempDouble > 30 && tempDouble <= 35) {
+			if(classific.equals("Atenção")) {
 				String tempLbl = String.valueOf(tempDouble);
 				JLabel lblTemp = new JLabel(tempLbl+ "ºC");
 				lblTemp.setFont(new Font("Segoe UI", Font.BOLD, 17));
@@ -89,7 +90,7 @@ public class F_MapaCalor extends JFrame{
 				panel_interno.add(lblTemp);
 				panel_interno.setBackground(Color.ORANGE);
 			}
-			if(tempDouble > 35) {
+			if(classific.equals("Alerta")) {
 				String tempLbl = String.valueOf(tempDouble);
 				JLabel lblTemp = new JLabel(tempLbl+ "ºC");
 				lblTemp.setFont(new Font("Segoe UI", Font.BOLD, 17));
