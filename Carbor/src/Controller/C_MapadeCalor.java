@@ -53,7 +53,8 @@ public class C_MapadeCalor {
  	    	        // Se a API falhar, a temperatura desse bairro fica 0.0 para não travar a tela
  	    	        System.out.println("Falha ao buscar temperatura para o bairro: " + bairro);
  	    	        tempDouble = 0.0;
- 	    		}
+ 	    	        tempList.add(tempDouble);
+ 	    	    }
  	    	
  	    		bairrosList.add(bairro);
  	    		
