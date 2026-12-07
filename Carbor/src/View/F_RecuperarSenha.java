@@ -16,10 +16,11 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextArea;
 
 import Controller.C_Login;
+import Controller.C_MapadeCalor;
 
 public class F_RecuperarSenha extends JFrame{
 	private JPasswordField textSenha;
-	public F_RecuperarSenha() {
+	public F_RecuperarSenha(C_MapadeCalor mapaDeCalor) {
 		getContentPane().setBackground(new Color(255, 255, 255));
 		getContentPane().setLayout(null);
 		getContentPane().setFocusable(true);
@@ -104,7 +105,7 @@ public class F_RecuperarSenha extends JFrame{
 				try {
 					if(alterarSenha(email, senha)) {
 						dispose();
-						F_Login tLogin = new F_Login();
+						F_Login tLogin = new F_Login(mapaDeCalor);
 						tLogin.setLocationRelativeTo(null);
 						tLogin.setVisible(true);
 					}
@@ -123,7 +124,7 @@ public class F_RecuperarSenha extends JFrame{
 		sairButton.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				dispose();
-				F_Login tLogin = new F_Login();
+				F_Login tLogin = new F_Login(mapaDeCalor);
 				tLogin.setLocationRelativeTo(null);
 				tLogin.setVisible(true);
 			}

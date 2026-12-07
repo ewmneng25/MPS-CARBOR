@@ -21,7 +21,8 @@ import java.awt.event.FocusEvent;
 public class F_Login extends JFrame{
 	private JPasswordField textSenha;
 	private C_MapadeCalor mapaDeCalor;
-	public F_Login() {
+	public F_Login(C_MapadeCalor mapaDeCalor) {
+		this.mapaDeCalor = mapaDeCalor;
 		getContentPane().setBackground(new Color(255, 255, 255));
 		getContentPane().setLayout(null);
 		getContentPane().setFocusable(true);
@@ -32,7 +33,7 @@ public class F_Login extends JFrame{
 	
 		cadastrarButton.addMouseListener(new MouseAdapter(){
 			public void mouseClicked(MouseEvent e) {
-				F_Cadastro tCad = new F_Cadastro();
+				F_Cadastro tCad = new F_Cadastro(mapaDeCalor);
 				tCad.setLocationRelativeTo(null);
 				tCad.setVisible(true);
 				dispose();
@@ -132,7 +133,7 @@ public class F_Login extends JFrame{
 		setLocationRelativeTo(null);
 		esquecerSenhaButton.addMouseListener(new MouseAdapter(){
 			public void mouseClicked(MouseEvent e) {
-				F_RecuperarSenha tEsqSenha = new F_RecuperarSenha();
+				F_RecuperarSenha tEsqSenha = new F_RecuperarSenha(mapaDeCalor);
 				tEsqSenha.setLocationRelativeTo(null);
 				tEsqSenha.setVisible(true);
 				dispose();

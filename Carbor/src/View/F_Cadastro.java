@@ -15,10 +15,11 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextArea;
 
 import Controller.C_Login;
+import Controller.C_MapadeCalor;
 
 public class F_Cadastro extends JFrame {
 	private JPasswordField textSenha;
-	public F_Cadastro() {
+	public F_Cadastro(C_MapadeCalor mapaDeCalor) {
 		getContentPane().setBackground(new Color(255, 255, 255));
 		getContentPane().setLayout(null);
 		getContentPane().setFocusable(true);
@@ -103,7 +104,7 @@ public class F_Cadastro extends JFrame {
 				CriarLogin(email, senha);
 				JOptionPane.showMessageDialog(null, "Cadastro realizado!");
 				dispose();
-				F_Login tLogin = new F_Login();
+				F_Login tLogin = new F_Login(mapaDeCalor);
 				tLogin.setLocationRelativeTo(null);
 				tLogin.setVisible(true);
 			}
@@ -116,7 +117,7 @@ public class F_Cadastro extends JFrame {
 		sairButton.addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				dispose();
-				F_Login tLogin = new F_Login();
+				F_Login tLogin = new F_Login(mapaDeCalor);
 				tLogin.setLocationRelativeTo(null);
 				tLogin.setVisible(true);
 			}
