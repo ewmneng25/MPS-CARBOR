@@ -119,4 +119,8 @@ public class C_MapadeCalor {
 		return "Alerta";
 	}
 	
+	//Telas em que é utilizada: F_MapaCalor, F_Panorama, F_PrioridadeSocial, F_Registro (repassado por F_Login, F_TelaPrincipal, F_Relatorio)
+	//Entidades: E_MapadeCalor, E_APILocais, E_APITemperatura
+	//Controles: utilizado por C_PrioridadeSocial (criado na Main)
+	
 }

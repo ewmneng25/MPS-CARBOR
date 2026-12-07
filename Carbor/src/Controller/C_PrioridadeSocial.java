@@ -58,4 +58,8 @@ public class C_PrioridadeSocial {
 	public Double getTempMaior() {
 		return tempMaior;
 	}
+	
+	//Telas em que é utilizada: F_PrioridadeSocial
+	//Entidades: Não há ligações com classes de entidade.
+	//Controles: C_MapadeCalor (recebido no construtor)
 }

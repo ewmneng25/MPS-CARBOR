@@ -27,5 +27,8 @@ public class C_Relatorio {
 		
 		return linhas;
 	}
+	
+	//Telas em que é utilizada: F_Relatorio
+	//Entidades: E_ListaRegistros, E_Registro, E_Usuario
 
 }

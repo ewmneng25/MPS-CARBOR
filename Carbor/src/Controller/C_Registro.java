@@ -38,4 +38,7 @@ public class C_Registro {
 		float orc = eReg.calculaOrcamento(qtdMudas);
 		return orc;
 	}
+	
+	//Telas em que é utilizada: F_Registro
+	//Entidades: E_Registro, E_DataRegistros, E_Usuario, E_APILocais, E_APITemperatura
 }

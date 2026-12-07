@@ -5,7 +5,7 @@ import java.io.IOException;
 import Model.E_DataUsuario;
 import Model.E_Usuario;
 
-public class C_Login {
+public class C_Login { 
 	
 	private E_Usuario user = new E_Usuario();
 	
@@ -39,5 +39,8 @@ public class C_Login {
 	public E_Usuario getUsuario() {
 		return user;
 	}
+	
+	//Telas em que é utilizada: F_Login, F_Cadastro, F_RecuperarSenha
+	//Entidades: E_Usuario, E_DataUsuario
 
 }
